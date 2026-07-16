@@ -23,7 +23,7 @@ export const site = {
   /** Business mailing address. */
   address: {
     street: "500 4th St NW",
-    suite: "Suite 102 PMB 2534",
+    suite: "Suite 102 #2534",
     city: "Albuquerque",
     region: "NM",
     postalCode: "87102",
