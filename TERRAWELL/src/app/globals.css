@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette sampled from the TerraWell logo */
+  --color-ink: #14293c;
+  --color-slate: #4d6274;
+  --color-mist: #f5f8f4;
+  --color-mist-deep: #ecf1ea;
+  --color-line: #e0e7de;
+  --color-line-dark: #24425e;
+
+  --color-navy-950: #0b2540;
+  --color-navy-900: #10304f;
+  --color-navy-800: #163a5e;
+  --color-navy-700: #1d4a77;
+
+  --color-blue-600: #0e6fb0;
+  --color-blue-500: #1089c7;
+  --color-blue-100: #ddeef8;
+
+  --color-green-700: #3d7a1d;
+  --color-green-600: #4d8c26;
+  --color-green-500: #5fa32e;
+  --color-green-100: #e6f0dc;
+
+  --color-gold-700: #a3670f;
+  --color-gold-500: #de9a26;
+  --color-gold-300: #f3c96e;
+  --color-gold-100: #faefd8;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  --shadow-card: 0 1px 2px rgb(20 41 60 / 0.05), 0 8px 24px -12px rgb(20 41 60 / 0.12);
+  --shadow-card-hover: 0 1px 2px rgb(20 41 60 / 0.06), 0 16px 32px -12px rgb(20 41 60 / 0.18);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink font-sans antialiased;
+  font-optical-sizing: auto;
+}
+
+/* Display serif optical sizing */
+.font-display {
+  font-optical-sizing: auto;
+}
+
+/* Accessible focus states */
+:focus-visible {
+  outline: 2px solid var(--color-blue-600);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-green-100);
+  color: var(--color-ink);
+}
+
+/* Subtle entrance for the hero — disabled when motion is reduced */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise-1 { animation-delay: 0.05s; }
+  .rise-2 { animation-delay: 0.14s; }
+  .rise-3 { animation-delay: 0.23s; }
+  .rise-4 { animation-delay: 0.32s; }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .signal-dot {
+    animation: signal 4.5s ease-in-out infinite;
+  }
+  @keyframes signal {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* FAQ accordion marker */
+details.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq .faq-icon {
+  transition: transform 0.25s ease;
+}
+details.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
