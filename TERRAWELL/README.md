@@ -170,4 +170,4 @@ public/
 
 ---
 
-© 2026 TerraWell LLC. All rights reserved.
+© 2026 TerraWell LLC. All rights reserved...
