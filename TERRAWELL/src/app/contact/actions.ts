@@ -44,6 +44,96 @@ function clean(value: FormDataEntryValue | null, max = 300): string {
 }
 
 /**
+ * Escapes visitor-supplied text before it is placed in the HTML email.
+ * Everything in the notification comes from a public form, so nothing may
+ * reach the markup unescaped.
+ */
+function esc(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const FONT_SANS =
+  "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const FONT_SERIF = "Georgia,'Times New Roman',serif";
+
+/**
+ * One label/value pair in the inquiry summary. Styles are inline because
+ * several email clients discard <style> blocks.
+ */
+function row(label: string, value: string): string {
+  return `<tr>
+    <td style="padding:0 0 14px;">
+      <div style="font:600 11px/1 ${FONT_SANS};letter-spacing:.1em;text-transform:uppercase;color:#6B7B8C;">${esc(label)}</div>
+      <div style="margin-top:5px;font:400 15px/1.5 ${FONT_SANS};color:#0B2540;">${value}</div>
+    </td>
+  </tr>`;
+}
+
+/** Builds the branded notification email. */
+function buildHtml(f: {
+  fullName: string;
+  email: string;
+  company: string;
+  website: string;
+  service: string;
+  timeline: string;
+  details: string;
+}): string {
+  const websiteCell = f.website
+    ? `<a href="${esc(f.website)}" style="color:#1089C7;text-decoration:none;">${esc(f.website)}</a>`
+    : `<span style="color:#93A1B0;">—</span>`;
+
+  return `<!doctype html>
+<html lang="en">
+<body style="margin:0;padding:0;background:#F1F4F7;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F1F4F7;padding:32px 16px;">
+<tr><td align="center">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E1E7EE;border-radius:14px;overflow:hidden;">
+
+    <tr><td style="background:#0B2540;padding:26px 32px;">
+      <div style="font:600 11px/1 ${FONT_SANS};letter-spacing:.14em;text-transform:uppercase;color:#1089C7;">New inquiry</div>
+      <div style="margin-top:9px;font:600 23px/1.25 ${FONT_SERIF};color:#FFFFFF;">${esc(site.legalName)}</div>
+      <div style="margin-top:4px;font:400 13px/1.4 ${FONT_SANS};color:#8FA3B6;">${esc(site.domain)}</div>
+    </td></tr>
+
+    <tr><td style="height:4px;background:#5FA32E;font-size:0;line-height:0;">&nbsp;</td></tr>
+
+    <tr><td style="padding:28px 32px 6px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        ${row("Name", esc(f.fullName))}
+        ${row("Email", `<a href="mailto:${esc(f.email)}" style="color:#1089C7;text-decoration:none;">${esc(f.email)}</a>`)}
+        ${row("Company", esc(f.company))}
+        ${row("Website", websiteCell)}
+        ${row("Service of interest", esc(f.service))}
+        ${row("Timeline", f.timeline ? esc(f.timeline) : `<span style="color:#93A1B0;">—</span>`)}
+      </table>
+    </td></tr>
+
+    <tr><td style="padding:0 32px;">
+      <div style="height:1px;background:#E1E7EE;font-size:0;line-height:0;">&nbsp;</div>
+    </td></tr>
+
+    <tr><td style="padding:22px 32px 28px;">
+      <div style="font:600 11px/1 ${FONT_SANS};letter-spacing:.1em;text-transform:uppercase;color:#6B7B8C;">Project details</div>
+      <div style="margin-top:10px;padding:18px 20px;background:#F6F8FA;border-left:3px solid #DE9A26;border-radius:0 8px 8px 0;font:400 15px/1.65 ${FONT_SANS};color:#243B53;">${esc(f.details).replace(/\r?\n/g, "<br />")}</div>
+    </td></tr>
+
+    <tr><td style="padding:18px 32px 24px;background:#FAFBFC;border-top:1px solid #E1E7EE;">
+      <div style="font:400 13px/1.55 ${FONT_SANS};color:#6B7B8C;">Replying to this email answers ${esc(f.fullName)} directly.</div>
+    </td></tr>
+
+  </table>
+</td></tr>
+</table>
+</body>
+</html>`;
+}
+
+/**
  * Handles contact form submissions.
  * - Rejects submissions that fill the hidden honeypot field.
  * - Validates all fields server-side.
@@ -146,7 +236,17 @@ export async function submitInquiry(
         to: [toEmail],
         reply_to: email,
         subject: `Inquiry — ${service} — ${company}`,
+        // Both bodies are sent: clients that block HTML still show the text.
         text: lines,
+        html: buildHtml({
+          fullName,
+          email,
+          company,
+          website,
+          service,
+          timeline,
+          details,
+        }),
       }),
     });
 
