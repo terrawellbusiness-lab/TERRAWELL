@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { detailServices } from "@/data/services";
+import { getAllPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/seo", priority: 0.9, changeFrequency: "monthly" },
     { path: "/geo", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
     { path: "/about", priority: 0.7, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
@@ -27,10 +29,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
   }));
 
-  return [...staticPaths, ...servicePaths].map((entry) => ({
-    url: `${site.url}${entry.path}`,
-    lastModified: now,
-    changeFrequency: entry.changeFrequency,
-    priority: entry.priority,
+  const postPaths = getAllPosts().map((p) => ({
+    url: `${site.url}/blog/${p.slug}`,
+    lastModified: new Date(`${p.date}T00:00:00Z`),
+    changeFrequency: "yearly" as const,
+    priority: 0.7,
   }));
+
+  return [
+    ...[...staticPaths, ...servicePaths].map((entry) => ({
+      url: `${site.url}${entry.path}`,
+      lastModified: now,
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority,
+    })),
+    ...postPaths,
+  ];
 }

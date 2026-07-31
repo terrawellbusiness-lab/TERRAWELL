@@ -1,0 +1,98 @@
+---
+title: "Duplicate Content: What Actually Hurts and What Does Not"
+description: "Duplicate content rarely triggers a penalty. It usually causes something quieter and more expensive: your own pages competing with each other. Here is how to spot it and fix it."
+date: "2026-05-08"
+category: "Technical SEO"
+cover: "/blog/duplicate-content-explained.png"
+coverAlt: "Two overlapping page panels with one marked as canonical"
+---
+
+Duplicate content is when the same or nearly the same text is reachable at more
+than one address. In most cases it does not produce a penalty. It produces
+dilution — search engines pick one version, ignore the others, and the signals
+you earned get split across addresses that should have been one.
+
+The distinction matters, because fear of penalties sends people chasing the
+wrong fixes.
+
+## Two identical shops on the same street
+
+Picture opening two identical shops a block apart, with the same stock and the
+same sign. Customers are not offended. They simply split between them, and
+neither location ever looks busy enough to be worth visiting.
+
+That is duplicate content. Nobody is punished. Everybody is diminished.
+
+## Where duplicates come from
+
+Very little of it is deliberate copying. Most is technical residue:
+
+- **URL variations.** `example.com`, `www.example.com`, `https://`, and
+  `http://` all serving the same page.
+- **Trailing slashes and capitalization.** `/services/` and `/services` treated
+  as separate addresses.
+- **Tracking parameters.** `?utm_source=newsletter` creating a new URL for every
+  campaign.
+- **Printer-friendly versions** sitting at their own address.
+- **Pagination and filters** on listing pages generating dozens of near-identical
+  URLs.
+- **Boilerplate service pages** written by copying one page and changing the
+  city or industry name.
+
+The last one is the only case that resembles what people fear, and even then the
+problem is usually thinness rather than duplication.
+
+## The fixes, in order of usefulness
+
+**Canonical tags.** A canonical tag is one line of code that says "this page is
+a copy; the original lives here." It consolidates signals to the version you
+choose. Every page should carry one, and on the original it should point at
+itself.
+
+**Redirects.** When a duplicate should not exist at all, redirect it permanently
+to the version that should. This is the strongest signal available and the right
+answer for retired pages.
+
+**Consistent internal links.** Decide on one URL format — with or without
+`www`, with or without a trailing slash — and link that way everywhere. Mixed
+internal linking recreates the problem faster than you can fix it.
+
+**Consolidation.** When two pages genuinely target the same query, merge the
+better parts into one page and redirect the weaker URL. You lose nothing and
+stop competing with yourself.
+
+## What is not a problem
+
+- **Quoting a source.** A blockquote with attribution is normal writing.
+- **Shared boilerplate.** Identical footers, disclaimers, and contact blocks
+  across pages are expected and ignored.
+- **Syndicating your own article** to a partner site, provided they link back or
+  use a canonical tag pointing to your original.
+- **Similar product descriptions** where the products really are similar.
+
+Search engines have handled ordinary repetition for decades. They are looking
+for pages built to game rankings, not for a footer that appears twice.
+
+## Finding it on your own site
+
+Three checks cover most cases:
+
+1. Search `site:yourdomain.com` and look for the same title appearing more than
+   once.
+2. In Search Console's page indexing report, read the reasons under excluded
+   pages. Entries about duplicates and canonical selection tell you exactly
+   where the confusion is.
+3. Type your domain four ways — with and without `www`, with `http` and `https`
+   — and confirm three of them redirect to one.
+
+That third test takes twenty seconds and still fails on a surprising number of
+small business sites.
+
+## The habit that prevents most of it
+
+Before publishing anything new, ask one question: *is there already a page on
+this site trying to answer this query?*
+
+If yes, improve that page instead of creating a second one. A site of forty
+strong, distinct pages will always beat a site of ninety overlapping ones — and
+it is considerably less work to maintain.

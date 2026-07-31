@@ -1,0 +1,99 @@
+---
+title: "Core Web Vitals in Plain English, and How Much They Matter"
+description: "Three measurements describe whether your site feels fast, stable, and responsive. Here is what each one means, what a realistic target is, and why they belong late in your list."
+date: "2026-04-24"
+category: "Technical SEO"
+cover: "/blog/core-web-vitals-explained.png"
+coverAlt: "Three gauge arcs showing loading, stability and responsiveness scores"
+---
+
+Core Web Vitals are three measurements of how a page *feels* to the person
+using it: how quickly the main content appears, whether the layout jumps around
+while loading, and how fast the page responds when tapped.
+
+They are a genuine ranking signal. They are also a small one, and treating them
+as the main event is how businesses spend a quarter chasing a score while their
+service pages say nothing useful.
+
+## The three measurements
+
+### Largest Contentful Paint — does it appear quickly?
+
+LCP measures how long until the biggest visible element — usually a headline or
+hero image — finishes rendering. **Target: under 2.5 seconds.**
+
+This is the "is anything happening?" metric. Beyond about three seconds, people
+begin leaving before they have seen a word.
+
+Usual culprits: oversized images, slow server response, fonts and scripts that
+block rendering.
+
+### Cumulative Layout Shift — does it stay still?
+
+CLS measures unexpected movement while the page loads. **Target: under 0.1.**
+
+You know this one physically. You reach for a link, an advertisement loads
+above it, and your finger lands on something else. That irritation is CLS.
+
+Usual culprits: images and embeds without declared dimensions, banners injected
+at the top, fonts swapping and changing text height.
+
+### Interaction to Next Paint — does it answer?
+
+INP measures the delay between a tap or click and the visible response.
+**Target: under 200 milliseconds.**
+
+Long delays make a site feel broken even when it is working. The page received
+the click; it was simply too busy to show anything.
+
+Usual culprits: heavy JavaScript running on the main thread, third-party
+scripts, overloaded event handlers.
+
+## Field data beats lab data
+
+Two kinds of numbers exist, and confusing them wastes time.
+
+**Lab data** comes from a simulated test on a synthetic device. Useful for
+debugging, since it is repeatable.
+
+**Field data** comes from real visitors on real devices and networks. This is
+what search engines actually use.
+
+A perfect lab score with poor field data usually means your visitors are on
+slower phones or worse connections than your test assumed. Trust the field data
+and fix for the people you have.
+
+## Fixes ordered by return
+
+1. **Compress and size images properly.** Serve modern formats, define width and
+   height, and stop shipping a 3000-pixel photograph into a 600-pixel slot. This
+   single item resolves a large share of LCP and CLS problems.
+2. **Audit third-party scripts.** Chat widgets, analytics, heat maps, and social
+   embeds accumulate quietly. Remove what nobody reads, and defer what can wait.
+3. **Reserve space for anything that loads late.** Declared dimensions stop the
+   jump.
+4. **Handle fonts deliberately.** Self-host, preload the critical file, and use
+   `font-display: swap` so text is readable immediately.
+5. **Improve server response.** Caching and a content delivery network help
+   before any front-end tuning does.
+
+## Where this belongs in your priorities
+
+Be blunt about the sequence. If a page is not indexed, performance is
+irrelevant. If your service page never explains what the service includes,
+shaving 400 milliseconds changes nothing. If two pages target the same query,
+fix that first.
+
+Performance work pays off once the fundamentals are sound — structure,
+targeting, and content that answers the question. Then it becomes a real
+advantage, particularly on mobile connections where a slow site loses visitors
+before the argument even starts.
+
+## A sane way to monitor
+
+Check the Core Web Vitals report in Search Console monthly, not daily. Watch the
+share of URLs rated *good* rather than a single number.
+
+And after any redesign, check it again within two weeks. New templates are where
+performance quietly regresses, and a fast fix is far cheaper than discovering it
+six months later.

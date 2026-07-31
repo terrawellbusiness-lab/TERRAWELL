@@ -11,9 +11,12 @@
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.2.7",
     "@fontsource-variable/source-serif-4": "^5.2.9",
+    "gray-matter": "^4.0.3",
     "next": "^15.3.4",
+    "next-mdx-remote": "^5.0.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.10",

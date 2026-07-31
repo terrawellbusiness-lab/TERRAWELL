@@ -82,6 +82,49 @@ export function breadcrumbLd(items: { name: string; href: string }[]) {
   };
 }
 
+export function blogLd(posts: { slug: string; title: string; date: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${site.url}/blog#blog`,
+    name: `${site.legalName} Blog`,
+    url: `${site.url}/blog`,
+    publisher: { "@id": `${site.url}/#organization` },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: `${site.url}/blog/${p.slug}`,
+      datePublished: p.date,
+    })),
+  };
+}
+
+export function articleLd(post: {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  cover: string;
+}) {
+  const url = `${site.url}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${url}#webpage` },
+    image: `${site.url}${post.cover}`,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: "en-US",
+    author: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": `${site.url}/#organization` },
+    isPartOf: { "@id": `${site.url}/blog#blog` },
+  };
+}
+
 export function faqLd(items: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
